@@ -280,7 +280,7 @@ which is an ASCII-encoded string in lower case representing the media type of th
 Each {{Blob}} must have an internal <dfn id="snapshot-state" for=Blob>snapshot state</dfn>,
 which must be initially set to the state of the underlying storage,
 if any such underlying storage exists.
-Further normative definition of <a>snapshot state</a> can be found for {{File}}s.
+Further normative definition of <a>snapshot state</a> can be found for <a href="#file-snapshot-state">File</a>s.
 
 <xmp class="idl">
 [Exposed=(Window,Worker), Serializable]
@@ -675,8 +675,8 @@ A {{File}} object is a {{Blob}} object with a {{File/name}} attribute, which is 
 it can be created within the web application via a constructor,
 or is a reference to a <a>byte</a> sequence from a file from the underlying (OS) file system.
 
-If a {{File}} object is a reference to a <a>byte</a> sequence originating from a file on disk,
-then its <a>snapshot state</a> should be set to the state of the file on disk at the time the {{File}} object is created.
+<p id="file-snapshot-state">If a {{File}} object is a reference to a <a>byte</a> sequence originating from a file on disk,
+then its <a>snapshot state</a> should be set to the state of the file on disk at the time the {{File}} object is created.</p>
 
 Note: This is a non-trivial requirement to implement for user agents,
 and is thus not a *must* but a *should* [[RFC2119]].
