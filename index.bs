@@ -1323,8 +1323,8 @@ for a given asynchronous <a>read method</a> in this specification:
       //... the loadend event must not fire for the first read
 
       reader.readAsText(file);
-      reader.abort();
       reader.onabort = function(){reader.readAsText(updatedFile);}
+      reader.abort();
 
       //... the loadend event must not fire for the first read
     </pre>
