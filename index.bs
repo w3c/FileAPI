@@ -280,7 +280,7 @@ which is an ASCII-encoded string in lower case representing the media type of th
 Each {{Blob}} must have an internal <dfn id="snapshot-state" for=Blob>snapshot state</dfn>,
 which must be initially set to the state of the underlying storage,
 if any such underlying storage exists.
-Further normative definition of <a>snapshot state</a> can be found for {{File}}s.
+Further normative definition of <a>snapshot state</a> can be found for <a href="#file-snapshot-state">File</a>s.
 
 <xmp class="idl">
 [Exposed=(Window,Worker), Serializable]
@@ -321,11 +321,15 @@ given |value| and |serialized|, are:
 
 2. Set |serialized|.\[[ByteSequence]] to |value|'s underlying byte sequence.
 
+3. Set |serialized|.\[[LowercaseTypeInput]] to the value of |value|'s {{Blob/type}} attribute.
+
 Their [=deserialization step=], given |serialized| and |value|, are:
 
 1. Set |value|'s [=snapshot state=] to |serialized|.\[[SnapshotState]].
 
 2. Set |value|'s underlying byte sequence to |serialized|.\[[ByteSequence]].
+
+3. Initialize the value of |value|'s {{Blob/type}} attribute to |serialized|.\[[LowercaseTypeInput]].
 
 <div algorithm="get stream">
 A {{Blob}} |blob| has an associated <dfn export for=Blob>get stream</dfn> algorithm,
@@ -671,8 +675,8 @@ A {{File}} object is a {{Blob}} object with a {{File/name}} attribute, which is 
 it can be created within the web application via a constructor,
 or is a reference to a <a>byte</a> sequence from a file from the underlying (OS) file system.
 
-If a {{File}} object is a reference to a <a>byte</a> sequence originating from a file on disk,
-then its <a>snapshot state</a> should be set to the state of the file on disk at the time the {{File}} object is created.
+<p id="file-snapshot-state">If a {{File}} object is a reference to a <a>byte</a> sequence originating from a file on disk,
+then its <a>snapshot state</a> should be set to the state of the file on disk at the time the {{File}} object is created.</p>
 
 Note: This is a non-trivial requirement to implement for user agents,
 and is thus not a *must* but a *should* [[RFC2119]].
@@ -722,6 +726,8 @@ given |value| and |serialized|, are:
 
 4. Set |serialized|.\[[LastModified]] to the value of |value|'s {{File/lastModified}} attribute.
 
+5. Set |serialized|.\[[LowercaseTypeInput]] to the value of |value|'s {{Blob/type}} attribute.
+
 Their [=deserialization steps=], given |value| and |serialized|, are:
 
 1. Set |value|'s [=snapshot state=] to |serialized|.\[[SnapshotState]].
@@ -732,6 +738,8 @@ Their [=deserialization steps=], given |value| and |serialized|, are:
 
 4. Initialize the value of |value|'s {{File/lastModified}} attribute to
    |serialized|.\[[LastModified]].
+
+5. Initialize the value of |value|'s {{Blob/type}} attribute to |serialized|.\[[LowercaseTypeInput]].
 
 ## Constructor ## {#file-constructor}
 
@@ -1741,7 +1749,7 @@ This section gives sample usage of creation and revocation of <a>blob URL</a>s w
     // ... Following body load
     // Check if both images have loaded
     if(img1.complete && img2.complete) {
-      // Ensure that subsequent refs throw an exception
+      // Subsequent attempts to fetch this URL result in a network error.
       URL.revokeObjectURL(blobURLref);
     } else {
       msg("Images cannot be previewed!");
