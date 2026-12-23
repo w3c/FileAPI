@@ -1746,21 +1746,18 @@ This section gives sample usage of creation and revocation of <a>blob URL</a>s w
     img1.src = blobURLref;
     img2.src = blobURLref;
 
-    // ... Following body load
-    // Check if both images have loaded
-    if(img1.complete && img2.complete) {
+    Promise.allSettled([img1.decode(), img2.decode()]).then(results => {
       // Subsequent attempts to fetch this URL result in a network error.
       URL.revokeObjectURL(blobURLref);
-    } else {
-      msg("Images cannot be previewed!");
-      // revoke the string-based reference
-      URL.revokeObjectURL(blobURLref);
-    }
+      if (results.some(result => result.status === "rejected")) {
+        msg("Images cannot be previewed!");
+      }
+    });
   </pre>
 </div>
 
 The example above allows multiple references to a single <a>blob URL</a>,
-and the web developer then revokes the <a>blob URL</a> string after both image objects have been loaded.
+and the web developer revokes the <a>blob URL</a> once both images have either decoded successfully or failed.
 While not restricting number of uses of the <a>blob URL</a> offers more flexibility,
 it increases the likelihood of leaks;
 developers should pair it with a corresponding call to <code>URL.{{revokeObjectURL()}}</code>.
