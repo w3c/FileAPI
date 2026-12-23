@@ -1316,7 +1316,7 @@ for a given asynchronous <a>read method</a> in this specification:
     <pre class="lang-javascript">
       // In code of the sort...
       reader.readAsText(file);
-      reader.onload = function(){reader.readAsText(alternateFile);}
+      reader.addEventListener("load", () => reader.readAsText(alternateFile), { once: true });
 
       .....
 
