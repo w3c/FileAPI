@@ -6,7 +6,7 @@
   <meta content="ED" name="w3c-status">
   <meta content="Bikeshed version b7db7e507, updated Mon Dec 21 19:47:47 2026 -0800" name="generator">
   <link href="https://www.w3.org/TR/FileAPI/" rel="canonical">
-  <meta content="3321f200e6e7233f41247c86b9feef214e63229e" name="revision">
+  <meta content="ba1b556a6d8e9abd4db97e52ed82cb504241bf08" name="revision">
   <meta content="dark light" name="color-scheme">
 <style>/* Boilerplate: style-autolinks */
 .css.css, .property.property, .descriptor.descriptor {
@@ -934,7 +934,7 @@ var[data-var-color="6"] { --var-vg: #FFBCF2; }
 </p>
    <h1 class="no-ref p-name" id="title">File API</h1>
    <p id="w3c-state"><a href="https://www.w3.org/standards/types/#ED">Editor’s Draft</a>,
-    <time class="dt-updated" datetime="2026-12-29">29 December 2026</time></p>
+    <time class="dt-updated" datetime="2026-12-30">30 December 2026</time></p>
    <details open>
     <summary>More details about this document</summary>
     <div data-fill-with="spec-metadata">
@@ -2948,7 +2948,7 @@ To <dfn class="dfn-paneled" data-dfn-type="dfn" data-export id="blob-url-resolve
       <p>If <var>store</var>[<var>url string</var>] <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#map-exists" id="ref-for-map-exists">exists</a>, return <var>store</var>[<var>url string</var>]; otherwise return failure.</p>
     </ol>
    </div>
-   <p>Futher requirements for the parsing and fetching model for <a data-link-type="dfn" href="#blob-url" id="ref-for-blob-url③">blob URLs</a> are defined in the <a data-link-type="biblio" href="#biblio-url" title="URL Standard">[URL]</a> and <a data-link-type="biblio" href="#biblio-fetch" title="Fetch Standard">[Fetch]</a> specifications.</p>
+   <p>Further requirements for the parsing and fetching model for <a data-link-type="dfn" href="#blob-url" id="ref-for-blob-url③">blob URLs</a> are defined in the <a data-link-type="biblio" href="#biblio-url" title="URL Standard">[URL]</a> and <a data-link-type="biblio" href="#biblio-fetch" title="Fetch Standard">[Fetch]</a> specifications.</p>
    <h4 class="heading settled" data-level="8.3.1" id="originOfBlobURL"><span class="secno">8.3.1. </span><span class="content">Origin of blob URLs</span><a class="self-link" href="#originOfBlobURL"></a></h4>
    <p><em>This section is informative.</em></p>
    <p>The origin of a blob URL is always the same as that of the environment that created the URL,
@@ -3033,8 +3033,8 @@ User agents might display a message on the error console if this happens.</p>
     <p class="note" role="note"><span class="marker">Note:</span> Attempts to dereference <var>url</var> after it has been revoked will result in a <a data-link-type="dfn" href="https://fetch.spec.whatwg.org/#concept-network-error" id="ref-for-concept-network-error①">network error</a>.
 Requests that were started before the <var>url</var> was revoked should still succeed.</p>
    </div>
-   <div class="example" id="example-0ea8d5d5">
-    <a class="self-link" href="#example-0ea8d5d5"></a>
+   <div class="example" id="example-3bcaabd8">
+    <a class="self-link" href="#example-3bcaabd8"></a>
   In the example below,
   <code>window1</code> and <code>window2</code> are separate,
   but in the <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/browsers.html#same-origin" id="ref-for-same-origin">same origin</a>;
@@ -3048,7 +3048,7 @@ window2.URL.revokeObjectURL(myurl);
   it is possible to revoke an object URL from a different window than from which it was created.
   The <code>URL.<code class="idl"><a data-link-type="idl" href="#dfn-revokeObjectURL" id="ref-for-dfn-revokeObjectURL②">revokeObjectURL()</a></code></code> call
   ensures that subsequent dereferencing of <code>myurl</code>
-  results in a the user agent acting as if a <a data-link-type="dfn" href="https://fetch.spec.whatwg.org/#concept-network-error" id="ref-for-concept-network-error②">network error</a> has occurred.</p>
+  results in the user agent acting as if a <a data-link-type="dfn" href="https://fetch.spec.whatwg.org/#concept-network-error" id="ref-for-concept-network-error②">network error</a> has occurred.</p>
    </div>
    <h4 class="heading settled" data-level="8.4.1" id="examplesOfCreationRevocation"><span class="secno">8.4.1. </span><span class="content">Examples of blob URL Creation and Revocation</span><a class="self-link" href="#examplesOfCreationRevocation"></a></h4>
    <p><a data-link-type="dfn" href="#blob-url" id="ref-for-blob-url①①">Blob URL</a>s are strings that are used to <a data-link-type="dfn" href="https://fetch.spec.whatwg.org/#concept-fetch" id="ref-for-concept-fetch①">fetch</a> <code class="idl"><a data-link-type="idl" href="#dfn-Blob" id="ref-for-dfn-Blob⑥⑦">Blob</a></code> objects,
