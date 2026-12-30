@@ -1492,7 +1492,7 @@ or otherwise return null.
         * the <a>snapshot state</a> of a {{File}} or a {{Blob}} does not match the state of the underlying storage,
           this is the <dfn id="SnapshotStateFR">SnapshotState</dfn> <a>failure reason</a>.
         * the {{File}} or {{Blob}} cannot be read,
-          typically due due to permission problems that occur after a <a>snapshot state</a> has been established
+          typically due to permission problems that occur after a <a>snapshot state</a> has been established
           (e.g. concurrent lock on the underlying storage with another application)
           then this is the <dfn id="FileLockFR">FileLock</dfn> <a>failure reason</a>.
 
