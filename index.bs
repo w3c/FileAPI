@@ -1615,7 +1615,7 @@ To <dfn export id=blob-url-resolve>resolve a blob URL</dfn> given a [=URL=] |url
 
 </div>
 
-Futher requirements for the parsing and fetching model for [=blob URLs=] are defined in the [[!URL]] and [[!Fetch]] specifications.
+Further requirements for the parsing and fetching model for [=blob URLs=] are defined in the [[!URL]] and [[!Fetch]] specifications.
 
 ### Origin of blob URLs ### {#originOfBlobURL}
 
@@ -1712,7 +1712,7 @@ Requests that were started before the |url| was revoked should still succeed.
   it is possible to revoke an object URL from a different window than from which it was created.
   The <code>URL.{{revokeObjectURL()}}</code> call
   ensures that subsequent dereferencing of <code>myurl</code>
-  results in a the user agent acting as if a <a>network error</a> has occurred.
+  results in the user agent acting as if a <a>network error</a> has occurred.
 </div>
 
 ### Examples of blob URL Creation and Revocation ### {#examplesOfCreationRevocation}
