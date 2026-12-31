@@ -756,7 +756,7 @@ user agents must run the following steps:
 2. Let |n| be the {{fileName}} argument to the constructor.
 
   Note: Underlying OS filesystems use differing conventions for file name;
-  with constructed files, mandating UTF-16 lessens ambiquity when file names are converted to <a>byte</a> sequences.
+  with constructed files, mandating UTF-16 lessens ambiguity when file names are converted to <a>byte</a> sequences.
 
 3. Process {{FilePropertyBag}} dictionary argument by running the following substeps:
 
