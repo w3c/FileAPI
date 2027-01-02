@@ -215,7 +215,7 @@ up to but not including the <var>end</var> parameter. It must act as follows:
    <code>min(<var>start</var>, <var>originalSize</var>)</code>.
   </ol>
 
-1. The <var>end</var> parameter, if non-null. is a value for the end point of a <a>slice blob</a>
+1. The <var>end</var> parameter, if non-null, is a value for the end point of a <a>slice blob</a>
    call. User agents must normalize <var>end</var> according to the following:
 
   <ol type="a">
@@ -475,7 +475,7 @@ run the following steps:
     1. Advance |position| by 1.
 
     1. If |position| is not past the end of |s|
-      and the [=code point=] at |position| within |s| equals U+000A LF
+      and the [=code point=] at |position| within |s| equals U+000A LF,
       advance |position| by 1.
 
   1. Otherwise if the [=code point=] at |position| within |s| equals U+000A LF,
